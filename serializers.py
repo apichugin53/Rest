@@ -1,12 +1,14 @@
 from rest_framework import serializers
-from .models import Section, ContentItem
+from .models import Test
 
-class SectionSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Section
-        fields = '__all__'
+class TestSerializer(serializers.ModelSerializer):
+    created_by_username = serializers.ReadOnlyField(source='created_by.username')
 
-class ContentItemSerializer(serializers.ModelSerializer):
     class Meta:
-        model = ContentItem
-        fields = '__all__'
+        model = Test
+        fields = [
+            'id', 'title', 'description', 'is_active',
+            'time_limit', 'created_by', 'created_by_username',
+            'created_at', 'updated_at'
+        ]
+        read_only_fields = ['created_by', 'created_at', 'updated_at']

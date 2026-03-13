@@ -3,8 +3,7 @@ from rest_framework.routers import DefaultRouter
 from . import views
 
 router = DefaultRouter()
-router.register(r'sections', views.SectionViewSet)
-router.register(r'content-items', views.ContentItemViewSet)
+router.register(r'tests', views.TestViewSet, basename='test')
 
 urlpatterns = [
     path('api/', include(router.urls)),

@@ -1,20 +1,25 @@
 from django.db import models
+from django.contrib.auth.models import User
 
-class Section(models.Model):
-    name = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+class Test(models.Model):
+    title = models.CharField(max_length=200, verbose_name="Название теста")
+    description = models.TextField(blank=True, verbose_name="Описание")
+    is_active = models.BooleanField(default=True, verbose_name="Активен")
+    time_limit = models.PositiveIntegerField(
+        null=True, blank=True,
+        verbose_name="Ограничение по времени (в минутах)"
+    )
+    created_by = models.ForeignKey(
+        User, on_delete=models.CASCADE,
+        related_name='created_tests', verbose_name="Создатель"
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Последнее обновление")
 
-    def __str__(self):
-        return self.name
-
-class ContentItem(models.Model):
-    title = models.CharField(max_length=200)
-    body = models.TextField()
-    section = models.ForeignKey(Section, on_delete=models.CASCADE, related_name='content_items')
-    is_published = models.BooleanField(default=False)
-    published_at = models.DateTimeField(null=True, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        verbose_name = "Тест"
+        verbose_name_plural = "Тесты"
+        ordering = ['-created_at']
 
     def __str__(self):
         return self.title
