@@ -1,0 +1,8 @@
+Django
+django-environ
+djangorestframework
+djangorestframework-simplejwt
+drf-spectacular
+drf-spectacular-sidecar
+psycopg
+psycopg-binary

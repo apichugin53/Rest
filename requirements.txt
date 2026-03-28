@@ -1,0 +1,9 @@
+Django
+django-environ
+djangorestframework
+djangorestframework-simplejwt
+drf-spectacular
+drf-spectacular-sidecar
+mssql-django
+flake8
+coverage
